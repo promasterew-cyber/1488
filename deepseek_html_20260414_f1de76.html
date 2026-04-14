@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Опрос: Linux против Windows | Ваш голос важен</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b2b26 0%, #163a2f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .survey-card {
+            max-width: 780px;
+            width: 100%;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .survey-card:hover {
+            transform: scale(1.01);
+        }
+
+        .header {
+            background: #1e2f2a;
+            padding: 1.8rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .os-badge {
+            background: rgba(255,255,255,0.2);
+            border-radius: 60px;
+            padding: 0.2rem 1rem;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+
+        .header p {
+            margin-top: 0.7rem;
+            opacity: 0.85;
+            font-size: 1rem;
+        }
+
+        .content {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .question {
+            margin-bottom: 2.2rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e2f2a;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-text span {
+            background: #2c5a4b;
+            color: white;
+            font-size: 1rem;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .option-radio {
+            flex: 1;
+            min-width: 140px;
+            background: #f8f9fa;
+            border: 1.5px solid #dee2e6;
+            border-radius: 2rem;
+            transition: all 0.2s;
+        }
+
+        .option-radio:hover {
+            background: #eef2f1;
+            border-color: #2c5a4b;
+        }
+
+        .option-radio label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #1f2e2a;
+        }
+
+        input[type="radio"] {
+            accent-color: #1f6e5c;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .extra-field {
+            margin-top: 1.8rem;
+            background: #f4f7f6;
+            padding: 1.2rem 1.5rem;
+            border-radius: 2rem;
+        }
+
+        .extra-field label {
+            font-weight: 600;
+            color: #1d3e36;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .extra-field input, .extra-field textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cfdfda;
+            border-radius: 1.5rem;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        .extra-field input:focus, .extra-field textarea:focus {
+            border-color: #1f6e5c;
+            box-shadow: 0 0 0 3px rgba(31,110,92,0.2);
+        }
+
+        .extra-field textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .submit-btn {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        button {
+            background: #1e4e41;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        button:hover {
+            background: #0f3b31;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 2rem;
+            text-align: center;
+            font-weight: 500;
+            transition: 0.2s;
+            background: #f1f3f2;
+            color: #2d4a41;
+        }
+
+        .status.success {
+            background: #dff0e8;
+            color: #0a4b3a;
+            border-left: 6px solid #1e9c7a;
+        }
+
+        .status.error {
+            background: #ffe6e5;
+            color: #bc3f2e;
+            border-left: 6px solid #dc5f4a;
+        }
+
+        .status.loading {
+            background: #e3eef0;
+            color: #1b6b5e;
+        }
+
+        footer {
+            background: #f0f4f2;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5c7c72;
+            border-top: 1px solid #dce9e4;
+        }
+
+        @media (max-width: 550px) {
+            .content {
+                padding: 1.5rem;
+            }
+            .question-text {
+                font-size: 1.25rem;
+            }
+            .options {
+                flex-direction: column;
+            }
+            .option-radio {
+                width: 100%;
+            }
+            .header h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="survey-card">
+    <div class="header">
+        <h1>
+            ⚔️ Linux vs Windows
+            <span class="os-badge">Ваше мнение решает</span>
+        </h1>
+        <p>Примите участие в честном опросе. Результаты отправляются на почту разработчику.</p>
+    </div>
+
+    <div class="content">
+        <form id="pollForm">
+            <!-- Вопрос 1: главная ОС -->
+            <div class="question">
+                <div class="question-text">
+                    <span>1</span> Какую операционную систему вы используете чаще всего?
+                </div>
+                <div class="options" id="q1-group">
+                    <div class="option-radio">
+                        <label>
+                            <input type="radio" name="primary_os" value="Linux (дистрибутив)"> 🐧 Linux (дистрибутив)
+                        </label>
+                    </div>
+                    <div class="option-radio">
+                        <label>
+                            <input type="radio" name="primary_os" value="Windows 10/11"> 🪟 Windows 10/11
+                        </label>
+                    </div>
+                    <div class="option-radio">
+                        <label>
+                            <input type="radio" name="primary_os" value="Windows 7/8/8.1"> 💿 Windows (старые версии)
+                        </label>
+                    </div>
+                    <div class="option-radio">
+                        <label>
+                            <input type="radio" name="primary_os" value="macOS / Другое"> 🍏 macOS / Другое
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 2: что важнее? -->
+            <div class="question">
+                <div class="question-text">
+                    <span>2</span> Что для вас важнее в повседневной работе?
+                </div>
+                <div class="options" id="q2-group">
+                    <div class="option-radio">
+                        <label><input type="radio" name="priority" value="Стабильность и безопасность"> 🛡️ Стабильность и безопасность</label>
+                    </div>
+                    <div class="option-radio">
+                        <label><input type="radio" name="priority" value="Совместимость с софтом и играми"> 🎮 Совместимость с софтом и играми</label>
+                    </div>
+                    <div class="option-radio">
+                        <label><input type="radio" name="priority" value="Открытый исходный код / свобода"> 🔓 Открытый исходный код / свобода</label>
+                    </div>
+                    <div class="option-radio">
+                        <label><input type="radio" name="priority" value="Простота и привычный интерфейс"> 🖥️ Простота и привычный интерфейс</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопрос 3: склонность между лагерем -->
+            <div class="question">
+                <div class="question-text">
+                    <span>3</span> Ваш личный фаворит в споре Linux vs Windows?
+                </div>
+                <div class="options" id="q3-group">
+                    <div class="option-radio">
+                        <label><input type="radio" name="favorite" value="Linux — я за открытость и контроль"> 🐧 Linux — открытость и контроль</label>
+                    </div>
+                    <div class="option-radio">
+                        <label><input type="radio" name="favorite" value="Windows — удобство и экосистема"> 🪟 Windows — удобство и экосистема</label>
+                    </div>
+                    <div class="option-radio">
+                        <label><input type="radio" name="favorite" value="Нейтрален / Обе системы хороши"> ⚖️ Нейтрален / Обе системы хороши</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Доп. поля: email и комментарий -->
+            <div class="extra-field">
+                <label>📧 Ваш email (необязательно, но поможет при обратной связи)</label>
+                <input type="email" id="userEmail" placeholder="example@domain.com" autocomplete="email">
+            </div>
+            <div class="extra-field">
+                <label>💬 Ваш комментарий или аргумент за вашу ОС</label>
+                <textarea id="userComment" placeholder="Почему вы выбираете Linux/Windows? Поделитесь мыслями..."></textarea>
+            </div>
+
+            <div class="submit-btn">
+                <button type="button" id="submitPollBtn">📨 Отправить результаты опроса</button>
+            </div>
+            <div id="statusMessage" class="status">Готовы принять участие! Проголосуйте и нажмите отправить.</div>
+        </form>
+    </div>
+    <footer>
+        🔒 Конфиденциально. Данные опроса будут отправлены аналитику — danechkavenom@yandex.ru
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // Целевая почта (получатель результатов)
+        const TARGET_EMAIL = "danechkavenom@yandex.ru";
+
+        // Элементы DOM
+        const submitBtn = document.getElementById('submitPollBtn');
+        const statusDiv = document.getElementById('statusMessage');
+        const form = document.getElementById('pollForm');
+
+        // Вспомогательная функция для получения выбранного значения из группы radio
+        function getSelectedRadioValue(name) {
+            const radios = document.querySelectorAll(`input[name="${name}"]`);
+            for (let radio of radios) {
+                if (radio.checked) {
+                    return radio.value;
+                }
+            }
+            return null;
+        }
+
+        // Проверка, что хотя бы на один из трёх главных вопросов отвечено (снижаем фрустрацию, но лучше напомнить)
+        function isAnyEssentialAnswered() {
+            const q1 = getSelectedRadioValue('primary_os');
+            const q2 = getSelectedRadioValue('priority');
+            const q3 = getSelectedRadioValue('favorite');
+            return !!(q1 || q2 || q3);
+        }
+
+        // Формирование текста результатов для отправки (красивый читаемый формат)
+        function buildResultsText() {
+            const primaryOS = getSelectedRadioValue('primary_os') || "❌ Не выбран";
+            const priority = getSelectedRadioValue('priority') || "❌ Не выбран";
+            const favorite = getSelectedRadioValue('favorite') || "❌ Не выбран";
+            const userEmail = document.getElementById('userEmail').value.trim();
+            const userComment = document.getElementById('userComment').value.trim();
+
+            const timestamp = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
+            
+            let result = `📊 НОВЫЙ ОТВЕТ ОПРОСА (Linux vs Windows) 📊\n`;
+            result += `⏱️ Время: ${timestamp}\n`;
+            result += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            result += `🔹 1. Какая ОС используется чаще всего?\n   → ${primaryOS}\n\n`;
+            result += `🔹 2. Что важнее в работе?\n   → ${priority}\n\n`;
+            result += `🔹 3. Личный фаворит Linux vs Windows?\n   → ${favorite}\n\n`;
+            
+            if (userEmail) {
+                result += `📧 Email участника: ${userEmail}\n`;
+            } else {
+                result += `📧 Email: не указан\n`;
+            }
+            
+            if (userComment) {
+                result += `💬 Комментарий:\n   "${userComment}"\n`;
+            } else {
+                result += `💬 Комментарий: отсутствует\n`;
+            }
+            result += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+            result += `✅ Опрос отправлен с сайта. Спасибо за участие!`;
+            return result;
+        }
+
+        // Функция отправки данных на почту через временный бэкенд (используем FormSubmit.co как надежный посредник)
+        // Для максимальной простоты и гарантии доставки на Яндекс-почту используем FormSubmit + наш кастомный email.
+        // Мы не храним сервер, но FormSubmit отправит письмо на указанный адрес. Это безопасно и работает без своего сервера.
+        // Дополнительно: добавим скрытые поля для красивой темы и содержимого.
+        async function sendResultsToEmail() {
+            // Если не выбран ни один вариант — предупредим, но не блокируем жестко (пользователь может просто коммент прислать)
+            if (!isAnyEssentialAnswered()) {
+                statusDiv.innerHTML = "⚠️ Пожалуйста, ответьте хотя бы на один из вопросов опроса (или выберите предпочтения). Ваше мнение важно!";
+                statusDiv.className = "status error";
+                setTimeout(() => {
+                    if (statusDiv.className.includes('error')) 
+                        statusDiv.className = "status";
+                }, 3500);
+                return false;
+            }
+
+            const resultsText = buildResultsText();
+            const userEmailField = document.getElementById('userEmail').value.trim();
+            
+            // FormSubmit ожидает поля: _subject, message, email (опционально)
+            // Мы отправим данные как форму с POST запросом на FormSubmit endpoint
+            // Используем fetch для отправки данных без перезагрузки страницы.
+            const formSubmitUrl = "https://formsubmit.co/ajax/" + TARGET_EMAIL;
+            
+            // Дополнительно: добавим тему письма
+            const subject = `📬 Опрос "Linux vs Windows" — новый участник (${new Date().toLocaleDateString()})`;
+            
+            // Создаём тело запроса для FormSubmit (поддерживает JSON)
+            const payload = {
+                _subject: subject,
+                message: resultsText,
+                _captcha: "false",       // отключаем капчу для удобства, но можно true
+                _template: "table",      // для красивого отображения в письме
+                _replyto: userEmailField || "anonymous@survey.local",
+                _cc: "",                 // без копии
+                _autoresponse: "false"
+            };
+            
+            // Если пользователь указал email, то добавим в дополнительное поле для обратной связи
+            if (userEmailField) {
+                payload["user_email_provided"] = userEmailField;
+            }
+            
+            // Показываем статус загрузки
+            statusDiv.innerHTML = "⏳ Отправка результатов на почту danechkavenom@yandex.ru ...";
+            statusDiv.className = "status loading";
+            
+            try {
+                const response = await fetch(formSubmitUrl, {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                if (response.ok && result.success !== false) {
+                    // Успешная отправка
+                    statusDiv.innerHTML = "✅ Спасибо! Ваши ответы успешно отправлены. Результаты опроса ушли на почту организатору.";
+                    statusDiv.className = "status success";
+                    // Очищаем форму? по желанию сбросим радиокнопки, но оставим возможность нового голосования? лучше оставим, но можно сбросить
+                    // По желанию: сбросить форму, чтобы пользователь не отправил дважды одинаково, но необязательно.
+                    // Однако для чистоты опыта — не очищаем радикально, а просто даём понять.
+                    // Дополнительно: отключим кнопку на пару секунд, чтобы избежать повторных отправок
+                    submitBtn.disabled = true;
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                    }, 3000);
+                    return true;
+                } else {
+                    throw new Error(result.message || "Ошибка при отправке через FormSubmit");
+                }
+            } catch (error) {
+                console.error("Ошибка отправки:", error);
+                // Альтернативный способ: если FormSubmit временно недоступен, используем mailto? но это ненадёжно.
+                // Но попробуем сделать запасной вариант: открыть mailto с предзаполненным письмом (но это менее удобно)
+                // Однако лучше сообщить пользователю и предложить скопировать данные либо использовать второй метод.
+                statusDiv.innerHTML = "❌ Не удалось отправить данные автоматически. Попробуйте ещё раз или свяжитесь напрямую. Спасибо за участие!";
+                statusDiv.className = "status error";
+                // Показываем кнопку для копирования отчета (дополнительное удобство)
+                const copyButton = document.createElement('button');
+                copyButton.innerText = "📋 Скопировать результаты в буфер";
+                copyButton.style.marginTop = "10px";
+                copyButton.style.background = "#2c5a4b";
+                copyButton.style.padding = "6px 12px";
+                copyButton.style.fontSize = "0.8rem";
+                copyButton.style.borderRadius = "2rem";
+                copyButton.style.border = "none";
+                copyButton.style.color = "white";
+                copyButton.style.cursor = "pointer";
+                copyButton.onclick = () => {
+                    navigator.clipboard.writeText(resultsText).then(() => {
+                        statusDiv.innerHTML += "<br>📋 Текст ответов скопирован! Вы можете отправить его вручную на почту danechkavenom@yandex.ru";
+                    }).catch(() => alert("Не удалось скопировать"));
+                };
+                // Удаляем предыдущий доп. элемент если был
+                const oldBtn = statusDiv.querySelector('.copy-fallback');
+                if(oldBtn) oldBtn.remove();
+                copyButton.classList.add('copy-fallback');
+                statusDiv.appendChild(copyButton);
+                return false;
+            }
+        }
+
+        // Обработчик клика
+        submitBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            await sendResultsToEmail();
+        });
+
+        // Дополнительно: проверка валидности email (необязательно, но легкий совет)
+        const emailInput = document.getElementById('userEmail');
+        emailInput.addEventListener('blur', () => {
+            const val = emailInput.value.trim();
+            if(val && !/^\S+@\S+\.\S+$/.test(val)) {
+                emailInput.style.borderColor = "#dc5f4a";
+                setTimeout(() => { emailInput.style.borderColor = "#cfdfda"; }, 2000);
+            } else {
+                emailInput.style.borderColor = "#cfdfda";
+            }
+        });
+    })();
+</script>
+</body>
+</html>
